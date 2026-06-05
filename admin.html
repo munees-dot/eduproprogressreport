@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduReport Pro — Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1628;--navy2:#0f2044;--blue:#1a6fff;--green:#00c896;--red:#ff4d6d;--gold:#f5a623;--card:#131e35;--border:rgba(255,255,255,.08);--muted:#8899bb;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);min-height:100vh;display:flex}
+.sidebar{width:220px;background:var(--card);border-right:1px solid var(--border);padding:20px 0;flex-shrink:0;display:flex;flex-direction:column}
+.sidebar-logo{padding:0 20px 20px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.sidebar-logo-mark{width:32px;height:32px;background:linear-gradient(135deg,var(--blue),var(--green));border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:900;font-size:13px;margin-bottom:6px}
+.sidebar-logo-text{font-family:'Sora',sans-serif;font-size:14px;font-weight:800}
+.sidebar-logo-sub{font-size:10px;color:var(--muted)}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .2s;border-left:3px solid transparent}
+.nav-item:hover{color:var(--white);background:rgba(255,255,255,.04)}
+.nav-item.active{color:var(--white);border-left-color:var(--blue);background:rgba(26,111,255,.08)}
+.nav-item-icon{font-size:16px;width:20px;text-align:center}
+.main{flex:1;overflow:auto}
+.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.topbar-title{font-family:'Sora',sans-serif;font-size:16px;font-weight:700}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.admin-badge{background:rgba(26,111,255,.15);border:1px solid rgba(26,111,255,.3);color:#3d8bff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+.logout-btn{background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.2);color:#ff8fa3;font-size:12px;font-weight:600;padding:6px 14px;border-radius:7px;cursor:pointer}
+.content{padding:24px}
+.page{display:none}
+.page.active{display:block}
+/* Stats */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+.stat-card-icon{font-size:24px;margin-bottom:8px}
+.stat-card-val{font-family:'Sora',sans-serif;font-size:28px;font-weight:900}
+.stat-card-lbl{font-size:12px;color:var(--muted);margin-top:2px}
+/* Table */
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{background:rgba(255,255,255,.04);padding:10px 14px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);border-bottom:1px solid var(--border)}
+.data-table td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+.data-table tr:hover td{background:rgba(255,255,255,.02)}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-pending{background:rgba(245,166,35,.12);color:#f5a623}
+.badge-trial{background:rgba(26,111,255,.12);color:#3d8bff}
+.badge-active{background:rgba(0,200,150,.12);color:#00c896}
+.badge-expired{background:rgba(255,77,109,.12);color:#ff4d6d}
+.action-btn{padding:5px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:'DM Sans',sans-serif}
+.btn-approve{background:rgba(0,200,150,.15);color:#00c896}
+.btn-reject{background:rgba(255,77,109,.1);color:#ff8fa3}
+.btn-activate{background:rgba(26,111,255,.15);color:#3d8bff}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.section-header h2{font-family:'Sora',sans-serif;font-size:16px;font-weight:700}
+.card-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.add-btn{background:linear-gradient(135deg,var(--blue),#3d8bff);color:#fff;border:none;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-inp{width:100%;padding:10px 12px;background:rgba(255,255,255,.06);border:1.5px solid var(--border);border-radius:8px;color:#fff;font-size:13px;font-family:'DM Sans',sans-serif;outline:none}
+.form-inp:focus{border-color:#3d8bff}
+.form-inp::placeholder{color:var(--muted)}
+.form-inp option{background:#0f2044}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(8px)}
+.modal-overlay.open{display:flex}
+.modal-box{background:#0d1a2e;border:1px solid var(--border);border-radius:16px;padding:28px;width:100%;max-width:460px}
+.modal-title{font-family:'Sora',sans-serif;font-size:18px;font-weight:700;margin-bottom:16px}
+.modal-actions{display:flex;gap:10px;margin-top:16px}
+.btn-cancel{flex:1;background:rgba(255,255,255,.06);color:#fff;border:none;border-radius:8px;padding:10px;font-size:13px;font-weight:600;cursor:pointer}
+.btn-confirm{flex:2;background:linear-gradient(135deg,var(--blue),#3d8bff);color:#fff;border:none;border-radius:8px;padding:10px;font-size:13px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-mark">ER</div>
+    <div class="sidebar-logo-text">EduReport Pro</div>
+    <div class="sidebar-logo-sub">Admin Panel</div>
+  </div>
+  <div class="nav-item active" onclick="showPage('dashboard',this)"><span class="nav-item-icon">📊</span> Dashboard</div>
+  <div class="nav-item" onclick="showPage('requests',this)"><span class="nav-item-icon">📥</span> Demo Requests <span id="requestBadge" style="background:#ff4d6d;color:#fff;font-size:9px;font-weight:800;padding:1px 6px;border-radius:10px;margin-left:4px"></span></div>
+  <div class="nav-item" onclick="showPage('schools',this)"><span class="nav-item-icon">🏫</span> Schools</div>
+  <div class="nav-item" onclick="showPage('payments',this)"><span class="nav-item-icon">💰</span> Payments</div>
+  <div class="nav-item" onclick="showPage('addschool',this)"><span class="nav-item-icon">➕</span> Add School</div>
+  <div class="nav-item" onclick="window.location.href='branding.html'"><span class="nav-item-icon">🎨</span> Branding</div>
+  <div style="margin-top:auto;padding:16px 20px;border-top:1px solid var(--border)">
+    <div style="font-size:11px;color:var(--muted);margin-bottom:8px">Logged in as Admin</div>
+    <button class="logout-btn" onclick="logout()">Sign Out</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="pageTitle">Dashboard</div>
+    <div class="topbar-right">
+      <span class="admin-badge">⚡ Admin</span>
+      <a href="index.html" style="color:var(--muted);font-size:12px;text-decoration:none">← Landing Page</a>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-card-icon">🏫</div><div class="stat-card-val" id="statTotal">0</div><div class="stat-card-lbl">Total Schools</div></div>
+        <div class="stat-card"><div class="stat-card-icon">✅</div><div class="stat-card-val" id="statActive" style="color:var(--green)">0</div><div class="stat-card-lbl">Active Subscriptions</div></div>
+        <div class="stat-card"><div class="stat-card-icon">📥</div><div class="stat-card-val" id="statRequests" style="color:var(--gold)">0</div><div class="stat-card-lbl">Pending Requests</div></div>
+        <div class="stat-card"><div class="stat-card-icon">💰</div><div class="stat-card-val" id="statRevenue" style="color:var(--blue)">₹0</div><div class="stat-card-lbl">Total Revenue</div></div>
+      </div>
+      <div class="card-wrap">
+        <div style="padding:16px 18px;border-bottom:1px solid var(--border);font-family:'Sora',sans-serif;font-size:14px;font-weight:700">Recent Demo Requests</div>
+        <table class="data-table" id="recentRequestsTable">
+          <thead><tr><th>School</th><th>Contact</th><th>District</th><th>Plan</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="recentRequestsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- DEMO REQUESTS -->
+    <div class="page" id="page-requests">
+      <div class="section-header"><h2>Demo Requests</h2></div>
+      <div class="card-wrap">
+        <table class="data-table">
+          <thead><tr><th>School</th><th>Name</th><th>Phone</th><th>District</th><th>Plan</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="requestsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SCHOOLS -->
+    <div class="page" id="page-schools">
+      <div class="section-header">
+        <h2>All Schools</h2>
+        <button class="add-btn" onclick="showPage('addschool',document.querySelector('[onclick*=addschool]'))">+ Add School</button>
+      </div>
+      <div class="card-wrap">
+        <table class="data-table">
+          <thead><tr><th>School</th><th>Email</th><th>Plan</th><th>Expiry</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="schoolsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PAYMENTS -->
+    <div class="page" id="page-payments">
+      <div class="section-header"><h2>Payment Records</h2></div>
+      <div class="card-wrap">
+        <table class="data-table">
+          <thead><tr><th>School</th><th>Plan</th><th>Amount</th><th>Date</th><th>Method</th><th>Status</th></tr></thead>
+          <tbody id="paymentsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ADD SCHOOL -->
+    <div class="page" id="page-addschool">
+      <div class="section-header"><h2>Add New School</h2></div>
+      <div class="card-wrap" style="padding:24px;max-width:560px">
+        <div id="addSchoolSuccess" style="background:rgba(0,200,150,.1);border:1px solid rgba(0,200,150,.3);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--green);margin-bottom:14px;display:none"></div>
+        <div class="form-row">
+          <div><div style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:5px">School Name *</div><input class="form-inp" id="asSchool" placeholder="St. Mary's School"></div>
+          <div><div style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:5px">Email *</div><input class="form-inp" id="asEmail" type="email" placeholder="principal@school.com"></div>
+        </div>
+        <div class="form-row">
+          <div><div style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:5px">Password *</div><input class="form-inp" id="asPass" type="text" placeholder="Auto or custom"></div>
+          <div><div style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:5px">Phone</div><input class="form-inp" id="asPhone" placeholder="WhatsApp number"></div>
+        </div>
+        <div class="form-row">
+          <div><div style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:5px">Plan *</div>
+            <select class="form-inp" id="asPlan">
+              <option value="trial">30-Day Free Trial</option>
+              <option value="basic">Basic — ₹999/yr</option>
+              <option value="standard">Standard — ₹2,499/yr</option>
+              <option value="premium">Premium — ₹4,999/yr</option>
+            </select>
+          </div>
+          <div><div style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:5px">District</div>
+            <select class="form-inp" id="asDistrict">
+              <option value="">Select</option>
+              <option>Thiruvananthapuram</option><option>Kollam</option><option>Pathanamthitta</option>
+              <option>Alappuzha</option><option>Kottayam</option><option>Idukki</option>
+              <option>Ernakulam</option><option>Thrissur</option><option>Palakkad</option>
+              <option>Malappuram</option><option>Kozhikode</option><option>Wayanad</option>
+              <option>Kannur</option><option>Kasaragod</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-bottom:16px"><div style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:5px">Notes</div><input class="form-inp" id="asNotes" placeholder="Optional notes"></div>
+        <button onclick="addSchool()" style="background:linear-gradient(135deg,var(--blue),#3d8bff);color:#fff;border:none;border-radius:10px;padding:12px 28px;font-size:14px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif">➕ Add School & Send Credentials</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Check admin auth
+if(localStorage.getItem('erp_current_school')){
+  // regular school - redirect
+}
+
+function showPage(name, el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  if(el) el.classList.add('active');
+  var titles={dashboard:'Dashboard',requests:'Demo Requests',schools:'Schools',payments:'Payments',addschool:'Add School'};
+  document.getElementById('pageTitle').textContent=titles[name]||name;
+  if(name==='dashboard') // Load branding
+var saved=localStorage.getItem('erp_branding');
+if(saved){try{var b=JSON.parse(saved);document.title=(b.productName||'EduReport Pro')+' — Admin Panel';}catch(e){}}
+loadDashboard();
+  if(name==='requests') loadRequests();
+  if(name==='schools') loadSchools();
+  if(name==='payments') loadPayments();
+}
+
+function getSchools(){ return JSON.parse(localStorage.getItem('erp_schools')||'[]'); }
+function saveSchools(s){ localStorage.setItem('erp_schools',JSON.stringify(s)); }
+function getRequests(){ return JSON.parse(localStorage.getItem('erp_demo_requests')||'[]'); }
+function saveRequests(r){ localStorage.setItem('erp_demo_requests',JSON.stringify(r)); }
+
+function loadDashboard(){
+  var schools=getSchools();
+  var requests=getRequests();
+  var active=schools.filter(s=>s.status==='active'||s.status==='trial').length;
+  var pending=requests.filter(r=>r.status==='pending').length;
+  var revenue=schools.reduce(function(a,s){
+    var prices={basic:999,standard:2499,premium:4999,trial:0};
+    return a+(prices[s.plan]||0);
+  },0);
+  document.getElementById('statTotal').textContent=schools.length;
+  document.getElementById('statActive').textContent=active;
+  document.getElementById('statRequests').textContent=pending;
+  document.getElementById('statRevenue').textContent='₹'+revenue.toLocaleString('en-IN');
+  document.getElementById('requestBadge').textContent=pending||'';
+  // Recent requests
+  var tbody=document.getElementById('recentRequestsBody');
+  var recent=requests.slice(-8).reverse();
+  tbody.innerHTML=recent.map(function(r,i){
+    return'<tr>'
+      +'<td><b>'+r.school+'</b></td>'
+      +'<td>'+r.name+'<br><small style="color:var(--muted)">'+r.phone+'</small></td>'
+      +'<td>'+r.district+'</td>'
+      +'<td>'+(r.plan||'—')+'</td>'
+      +'<td style="font-size:11px;color:var(--muted)">'+new Date(r.date).toLocaleDateString('en-IN')+'</td>'
+      +'<td><span class="badge badge-'+r.status+'">'+r.status+'</span></td>'
+      +'<td>'+(r.status==='pending'?'<button class="action-btn btn-approve" onclick="approveRequest('+requests.indexOf(r)+')">Approve</button> <button class="action-btn btn-reject" onclick="rejectRequest('+requests.indexOf(r)+')">Reject</button>':'—')+'</td>'
+      +'</tr>';
+  }).join('');
+}
+
+function loadRequests(){
+  var requests=getRequests();
+  var tbody=document.getElementById('requestsBody');
+  tbody.innerHTML=requests.reverse().map(function(r,i){
+    var ri=requests.length-1-i;
+    return'<tr>'
+      +'<td><b>'+r.school+'</b></td>'
+      +'<td>'+r.name+'</td>'
+      +'<td><a href="https://wa.me/'+r.phone.replace(/\D/g,'')+'" target="_blank" style="color:#25d366">📱 '+r.phone+'</a></td>'
+      +'<td>'+r.district+'</td>'
+      +'<td>'+(r.plan||'—')+'</td>'
+      +'<td style="font-size:11px;color:var(--muted)">'+new Date(r.date).toLocaleDateString('en-IN')+'</td>'
+      +'<td><span class="badge badge-'+r.status+'">'+r.status+'</span></td>'
+      +'<td>'+(r.status==='pending'
+        ?'<button class="action-btn btn-approve" onclick="approveRequest('+ri+')">✓ Approve</button> <button class="action-btn btn-reject" onclick="rejectRequest('+ri+')">✗ Reject</button>'
+        :'<button class="action-btn btn-activate" onclick="quickAddSchool('+ri+')">Add School</button>')+'</td>'
+      +'</tr>';
+  }).join('');
+}
+
+function approveRequest(i){
+  var requests=getRequests();
+  requests[i].status='approved';
+  saveRequests(requests);
+  // Pre-fill add school form
+  var r=requests[i];
+  document.getElementById('asSchool').value=r.school;
+  document.getElementById('asEmail').value=r.email||'';
+  document.getElementById('asPhone').value=r.phone;
+  if(r.plan) document.getElementById('asPlan').value=r.plan.toLowerCase()||'trial';
+  if(r.district) document.getElementById('asDistrict').value=r.district;
+  document.getElementById('asPass').value=Math.random().toString(36).slice(-8).toUpperCase();
+  showPage('addschool',document.querySelectorAll('.nav-item')[4]);
+  // Load branding
+var saved=localStorage.getItem('erp_branding');
+if(saved){try{var b=JSON.parse(saved);document.title=(b.productName||'EduReport Pro')+' — Admin Panel';}catch(e){}}
+loadDashboard();
+}
+function rejectRequest(i){
+  if(!confirm('Reject this request?'))return;
+  var requests=getRequests();
+  requests[i].status='rejected';
+  saveRequests(requests);
+  loadRequests();
+}
+function quickAddSchool(i){
+  approveRequest(i);
+}
+
+function loadSchools(){
+  var schools=getSchools();
+  var tbody=document.getElementById('schoolsBody');
+  tbody.innerHTML=schools.map(function(s,i){
+    var expDate=s.expiry?new Date(s.expiry).toLocaleDateString('en-IN'):'—';
+    var isExpired=s.expiry&&new Date(s.expiry)<new Date();
+    var status=isExpired?'expired':s.status;
+    return'<tr>'
+      +'<td><b>'+s.school+'</b><br><small style="color:var(--muted)">'+s.district+'</small></td>'
+      +'<td style="font-size:12px">'+s.email+'</td>'
+      +'<td><span class="badge badge-trial">'+s.plan+'</span></td>'
+      +'<td style="font-size:12px">'+expDate+'</td>'
+      +'<td><span class="badge badge-'+status+'">'+status+'</span></td>'
+      +'<td>'
+      +'<button class="action-btn btn-activate" onclick="renewSchool('+i+')">Renew</button> '
+      +'<button class="action-btn btn-reject" onclick="deleteSchool('+i+')">Delete</button>'
+      +'</td>'
+      +'</tr>';
+  }).join('');
+  if(!schools.length) tbody.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:30px">No schools yet</td></tr>';
+}
+
+function renewSchool(i){
+  var schools=getSchools();
+  var s=schools[i];
+  var expiry=new Date();
+  expiry.setFullYear(expiry.getFullYear()+1);
+  s.expiry=expiry.toISOString();
+  s.status='active';
+  saveSchools(schools);
+  loadSchools();
+  alert('✓ '+s.school+' renewed for 1 year.');
+}
+function deleteSchool(i){
+  var schools=getSchools();
+  if(!confirm('Delete '+schools[i].school+'?'))return;
+  schools.splice(i,1);
+  saveSchools(schools);
+  loadSchools();
+}
+
+function loadPayments(){
+  var schools=getSchools();
+  var tbody=document.getElementById('paymentsBody');
+  var payments=JSON.parse(localStorage.getItem('erp_payments')||'[]');
+  tbody.innerHTML=payments.map(function(p){
+    return'<tr>'
+      +'<td><b>'+p.school+'</b></td>'
+      +'<td>'+p.plan+'</td>'
+      +'<td style="color:var(--green);font-weight:700">₹'+p.amount+'</td>'
+      +'<td style="font-size:12px;color:var(--muted)">'+new Date(p.date).toLocaleDateString('en-IN')+'</td>'
+      +'<td>'+p.method+'</td>'
+      +'<td><span class="badge badge-active">Paid</span></td>'
+      +'</tr>';
+  }).join('');
+  if(!payments.length) tbody.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:30px">No payments recorded yet</td></tr>';
+}
+
+function addSchool(){
+  var school=document.getElementById('asSchool').value.trim();
+  var email=document.getElementById('asEmail').value.trim();
+  var pass=document.getElementById('asPass').value.trim()||Math.random().toString(36).slice(-8).toUpperCase();
+  var phone=document.getElementById('asPhone').value.trim();
+  var plan=document.getElementById('asPlan').value;
+  var district=document.getElementById('asDistrict').value;
+  if(!school||!email){alert('School name and email are required.');return;}
+  var schools=getSchools();
+  if(schools.find(s=>s.email===email)){alert('Email already exists!');return;}
+  var expiry=new Date();
+  if(plan==='trial') expiry.setDate(expiry.getDate()+30);
+  else expiry.setFullYear(expiry.getFullYear()+1);
+  var newSchool={school,email,password:pass,phone,plan,district,status:plan==='trial'?'trial':'active',expiry:expiry.toISOString(),createdAt:new Date().toISOString()};
+  schools.push(newSchool);
+  saveSchools(schools);
+  // Record payment if paid plan
+  if(plan!=='trial'){
+    var prices={basic:999,standard:2499,premium:4999};
+    var payments=JSON.parse(localStorage.getItem('erp_payments')||'[]');
+    payments.push({school,plan,amount:prices[plan],date:new Date().toISOString(),method:'Manual'});
+    localStorage.setItem('erp_payments',JSON.stringify(payments));
+  }
+  // Show credentials + WhatsApp option
+  var suc=document.getElementById('addSchoolSuccess');
+  suc.innerHTML='✓ School added! <b>Email:</b> '+email+' | <b>Password:</b> '+pass;
+  suc.style.display='block';
+  // Send via WhatsApp
+  if(phone){
+    var msg='🎓 *EduReport Pro — Login Credentials*%0A%0A'
+      +'🏫 School: *'+encodeURIComponent(school)+'*%0A'
+      +'📧 Email: '+encodeURIComponent(email)+'%0A'
+      +'🔑 Password: *'+pass+'*%0A'
+      +'💎 Plan: '+plan+'%0A%0A'
+      +'🔗 Login here: '+encodeURIComponent(window.location.origin+'/index.html')+'%0A%0A'
+      +'_Welcome to EduReport Pro!_';
+    setTimeout(function(){window.open('https://wa.me/'+phone.replace(/\D/g,'')+`?text=${msg}`,'_blank');},500);
+  }
+  // Clear form
+  ['asSchool','asEmail','asPass','asPhone','asNotes'].forEach(id=>document.getElementById(id).value='');
+}
+
+function logout(){
+  localStorage.removeItem('erp_current_school');
+  window.location.href='index.html';
+}
+// Load on start
+// Load branding
+var saved=localStorage.getItem('erp_branding');
+if(saved){try{var b=JSON.parse(saved);document.title=(b.productName||'EduReport Pro')+' — Admin Panel';}catch(e){}}
+loadDashboard();
+</script>
+</body>
+</html>

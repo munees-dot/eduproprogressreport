@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduReport Pro — Smart School Report Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1628;--navy2:#0f2044;--blue:#1a6fff;--blue2:#3d8bff;
+  --gold:#f5a623;--gold2:#ffc857;
+  --green:#00c896;--red:#ff4d6d;
+  --white:#ffffff;--off:#f0f4ff;--muted:#8899bb;
+  --card:#131e35;--border:rgba(255,255,255,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Sora',sans-serif}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px);background:rgba(10,22,40,.85);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--green));border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:900;font-size:14px;color:#fff}
+.nav-logo-text{font-family:'Sora',sans-serif;font-weight:800;font-size:17px;letter-spacing:-.3px}
+.nav-logo-text span{color:var(--blue2)}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-btns{display:flex;gap:10px}
+.btn-ghost{padding:8px 18px;border:1.5px solid var(--border);border-radius:8px;color:#fff;background:transparent;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .2s;font-family:'DM Sans',sans-serif}
+.btn-ghost:hover{border-color:var(--blue2);color:var(--blue2)}
+.btn-primary{padding:9px 20px;border:none;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;transition:all .2s;font-family:'DM Sans',sans-serif;box-shadow:0 4px 14px rgba(26,111,255,.3)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(26,111,255,.4)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 5% 60px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(26,111,255,.15),transparent),radial-gradient(ellipse 50% 40% at 80% 80%,rgba(0,200,150,.08),transparent);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-content{text-align:center;max-width:780px;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(26,111,255,.12);border:1px solid rgba(26,111,255,.3);border-radius:30px;padding:6px 16px;font-size:12px;font-weight:600;color:var(--blue2);margin-bottom:24px;letter-spacing:.5px}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-size:clamp(38px,6vw,72px);font-weight:900;line-height:1.08;letter-spacing:-2px;margin-bottom:20px}
+.hero h1 .line1{display:block}
+.hero h1 .highlight{background:linear-gradient(135deg,var(--blue2),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:18px;color:var(--muted);line-height:1.7;max-width:540px;margin:0 auto 36px}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:48px}
+.btn-lg{padding:15px 32px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;font-family:'DM Sans',sans-serif;transition:all .25s;display:inline-flex;align-items:center;gap:8px}
+.btn-lg-primary{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:none;box-shadow:0 8px 24px rgba(26,111,255,.35)}
+.btn-lg-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(26,111,255,.45)}
+.btn-lg-ghost{background:rgba(255,255,255,.06);border:1.5px solid var(--border);color:#fff}
+.btn-lg-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+.hero-stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap}
+.hstat{text-align:center}
+.hstat-val{font-family:'Sora',sans-serif;font-size:28px;font-weight:800;color:#fff}
+.hstat-val span{color:var(--green)}
+.hstat-lbl{font-size:12px;color:var(--muted);margin-top:2px;font-weight:500}
+
+/* ── DEMO PREVIEW ── */
+.preview-section{padding:40px 5%;position:relative}
+.preview-wrap{max-width:900px;margin:0 auto;background:var(--card);border-radius:20px;border:1px solid var(--border);overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.preview-topbar{background:#0d1a2e;padding:10px 16px;display:flex;align-items:center;gap:8px}
+.preview-dot{width:10px;height:10px;border-radius:50%}
+.preview-url{flex:1;background:rgba(255,255,255,.05);border-radius:5px;padding:4px 12px;font-size:11px;color:var(--muted);font-family:monospace;margin:0 10px}
+.preview-screen{background:linear-gradient(180deg,#0f2044,#0a1628);padding:20px;min-height:280px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.prev-card{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;padding:14px}
+.prev-card-title{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;margin-bottom:8px}
+.prev-card-val{font-family:'Sora',sans-serif;font-size:22px;font-weight:800;color:#fff}
+.prev-card-sub{font-size:10px;color:var(--green);margin-top:2px}
+.prev-bar-row{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.prev-bar-label{font-size:9px;color:var(--muted);width:50px;text-align:right;flex-shrink:0}
+.prev-bar-track{flex:1;background:rgba(255,255,255,.08);border-radius:3px;height:6px;overflow:hidden}
+.prev-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--green))}
+.prev-grade-row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.prev-grade-name{font-size:10px;color:#fff;font-weight:600}
+.prev-grade-badge{font-size:9px;font-weight:700;padding:2px 7px;border-radius:6px}
+
+/* ── FEATURES ── */
+.features{padding:80px 5%}
+.section-label{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue2);margin-bottom:12px}
+.section-title{font-family:'Sora',sans-serif;font-size:clamp(26px,4vw,42px);font-weight:800;line-height:1.15;letter-spacing:-1px;margin-bottom:16px}
+.section-sub{font-size:16px;color:var(--muted);line-height:1.7;max-width:500px}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+@media(max-width:768px){.features-grid{grid-template-columns:1fr}}
+.feat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;transition:all .3s;position:relative;overflow:hidden}
+.feat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,111,255,.06),transparent);opacity:0;transition:opacity .3s}
+.feat-card:hover{border-color:rgba(26,111,255,.3);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.feat-card:hover::before{opacity:1}
+.feat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px}
+.feat-card h3{font-size:16px;font-weight:700;margin-bottom:8px;font-family:'Sora',sans-serif}
+.feat-card p{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ── PRICING ── */
+.pricing{padding:80px 5%;background:linear-gradient(180deg,transparent,rgba(26,111,255,.03),transparent)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1000px;margin:48px auto 0}
+@media(max-width:768px){.pricing-grid{grid-template-columns:1fr}}
+.price-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;position:relative;transition:all .3s}
+.price-card.popular{border-color:var(--blue);background:linear-gradient(160deg,#0f2555,var(--card));box-shadow:0 0 0 1px var(--blue),0 20px 40px rgba(26,111,255,.2)}
+.popular-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--blue),var(--green));color:#fff;font-size:11px;font-weight:800;padding:4px 16px;border-radius:20px;white-space:nowrap;letter-spacing:.5px}
+.price-plan{font-family:'Sora',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px}
+.price-amount{font-family:'Sora',sans-serif;font-size:40px;font-weight:900;letter-spacing:-1px;line-height:1}
+.price-amount sup{font-size:18px;font-weight:700;vertical-align:top;margin-top:8px;display:inline-block}
+.price-period{font-size:13px;color:var(--muted);margin-top:4px;margin-bottom:20px}
+.price-divider{height:1px;background:var(--border);margin:20px 0}
+.price-feature{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:10px}
+.price-feature.yes{color:#dde4f0}
+.price-feature-icon{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.price-feature-icon.yes{background:rgba(0,200,150,.15);color:var(--green)}
+.price-feature-icon.no{background:rgba(255,255,255,.05);color:var(--muted)}
+.price-btn{width:100%;padding:12px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:20px;border:none;transition:all .2s}
+.price-btn-outline{background:transparent;border:1.5px solid var(--border);color:#fff}
+.price-btn-outline:hover{border-color:var(--blue2);color:var(--blue2)}
+.price-btn-fill{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 6px 16px rgba(26,111,255,.3)}
+.price-btn-fill:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(26,111,255,.4)}
+
+/* ── DEMO REQUEST ── */
+.demo-section{padding:80px 5%}
+.demo-box{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:40px;text-align:center}
+.demo-box h2{font-size:32px;font-weight:800;letter-spacing:-1px;margin-bottom:10px}
+.demo-box p{color:var(--muted);font-size:15px;margin-bottom:28px}
+.demo-form{display:flex;flex-direction:column;gap:12px;text-align:left}
+.demo-input{padding:13px 16px;background:rgba(255,255,255,.05);border:1.5px solid var(--border);border-radius:10px;color:#fff;font-size:14px;font-family:'DM Sans',sans-serif;transition:border-color .2s;outline:none}
+.demo-input:focus{border-color:var(--blue2)}
+.demo-input::placeholder{color:var(--muted)}
+.demo-input option{background:#0f2044}
+.demo-submit{padding:14px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 6px 20px rgba(26,111,255,.3);transition:all .2s}
+.demo-submit:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(26,111,255,.4)}
+.demo-note{font-size:12px;color:var(--muted);text-align:center;margin-top:4px}
+
+/* ── FOOTER ── */
+footer{padding:40px 5%;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-copy{font-size:13px;color:var(--muted)}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:13px;color:var(--muted);text-decoration:none}
+.footer-links a:hover{color:#fff}
+
+/* ── LOGIN MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(8px)}
+.modal-overlay.open{display:flex}
+.modal-box{background:#0d1a2e;border:1px solid var(--border);border-radius:20px;padding:36px;width:100%;max-width:420px;position:relative}
+.modal-close{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.08);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.modal-title{font-family:'Sora',sans-serif;font-size:22px;font-weight:800;margin-bottom:6px}
+.modal-sub{font-size:13px;color:var(--muted);margin-bottom:24px}
+.form-field{margin-bottom:14px}
+.form-label{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px}
+.form-inp{width:100%;padding:12px 14px;background:rgba(255,255,255,.06);border:1.5px solid var(--border);border-radius:10px;color:#fff;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s}
+.form-inp:focus{border-color:var(--blue2)}
+.form-inp::placeholder{color:rgba(255,255,255,.2)}
+.form-submit{width:100%;padding:13px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:6px;box-shadow:0 6px 20px rgba(26,111,255,.3)}
+.form-submit:hover{opacity:.92}
+.form-toggle{text-align:center;margin-top:16px;font-size:13px;color:var(--muted)}
+.form-toggle a{color:var(--blue2);cursor:pointer;text-decoration:none;font-weight:600}
+.form-error{background:rgba(255,77,109,.12);border:1px solid rgba(255,77,109,.3);border-radius:8px;padding:10px 14px;font-size:13px;color:#ff8fa3;margin-bottom:12px;display:none}
+.form-success{background:rgba(0,200,150,.1);border:1px solid rgba(0,200,150,.3);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--green);margin-bottom:12px;display:none}
+
+/* ── TESTIMONIALS ── */
+.testimonials{padding:80px 5%}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+@media(max-width:768px){.test-grid{grid-template-columns:1fr}}
+.test-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px}
+.test-quote{font-size:14px;color:#dde4f0;line-height:1.7;margin-bottom:16px;font-style:italic}
+.test-author{display:flex;align-items:center;gap:10px}
+.test-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--green));display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:14px;font-weight:800;color:#fff;flex-shrink:0}
+.test-name{font-size:13px;font-weight:700;color:#fff}
+.test-school{font-size:11px;color:var(--muted)}
+.stars{color:var(--gold);font-size:12px;margin-bottom:10px}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .preview-screen{grid-template-columns:1fr}
+  .hero-stats{gap:24px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark brand-logo-mark brand-short">ER</div>
+    <div class="nav-logo-text brand-name">EduReport<span>Pro</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#demo">Demo</a>
+    <a href="#testimonials">Reviews</a>
+  </div>
+  <div class="nav-btns">
+    <a href="#" class="btn-ghost" onclick="openLogin()">Sign In</a>
+    <a href="#demo" class="btn-primary">Request Demo →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="hero-badge-dot"></span> Built for Kerala Schools</div>
+    <h1>
+      <span class="line1">Smart Report Cards</span>
+      <span class="highlight">for Every School</span>
+    </h1>
+    <p>Complete mark entry, progress reports, attendance tracking, and congratulation posters — all in one powerful portal. No coding needed.</p>
+    <div class="hero-btns">
+      <a href="#demo" class="btn-lg btn-lg-primary">🎓 Request Free Demo <span>→</span></a>
+      <a href="#features" class="btn-lg btn-lg-ghost">See Features</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-val">500<span>+</span></div><div class="hstat-lbl">Schools Ready</div></div>
+      <div class="hstat"><div class="hstat-val">30<span>s</span></div><div class="hstat-lbl">Report Generation</div></div>
+      <div class="hstat"><div class="hstat-val">100<span>%</span></div><div class="hstat-lbl">Offline Ready</div></div>
+      <div class="hstat"><div class="hstat-val">₹999<span>/yr</span></div><div class="hstat-lbl">Starting Price</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PREVIEW -->
+<section class="preview-section">
+  <div class="preview-wrap">
+    <div class="preview-topbar">
+      <div class="preview-dot" style="background:#ff5f57"></div>
+      <div class="preview-dot" style="background:#febc2e"></div>
+      <div class="preview-dot" style="background:#28c840"></div>
+      <div class="preview-url">app.edureportpro.in/dashboard</div>
+    </div>
+    <div class="preview-screen">
+      <div class="prev-card">
+        <div class="prev-card-title">Class Average</div>
+        <div class="prev-card-val">73.4%</div>
+        <div class="prev-card-sub">↑ 5.2% from last exam</div>
+        <div style="margin-top:12px">
+          <div class="prev-bar-row"><span class="prev-bar-label">Physics</span><div class="prev-bar-track"><div class="prev-bar-fill" style="width:87%"></div></div></div>
+          <div class="prev-bar-row"><span class="prev-bar-label">Maths</span><div class="prev-bar-track"><div class="prev-bar-fill" style="width:72%"></div></div></div>
+          <div class="prev-bar-row"><span class="prev-bar-label">Biology</span><div class="prev-bar-track"><div class="prev-bar-fill" style="width:65%"></div></div></div>
+          <div class="prev-bar-row"><span class="prev-bar-label">English</span><div class="prev-bar-track"><div class="prev-bar-fill" style="width:90%"></div></div></div>
+        </div>
+      </div>
+      <div class="prev-card">
+        <div class="prev-card-title">Top Students</div>
+        <div style="margin-top:4px">
+          <div class="prev-grade-row"><span class="prev-grade-name">🥇 Arjun Kumar</span><span class="prev-grade-badge" style="background:rgba(0,200,150,.15);color:#00c896">A+ 94%</span></div>
+          <div class="prev-grade-row"><span class="prev-grade-name">🥈 Fathima Nair</span><span class="prev-grade-badge" style="background:rgba(61,139,255,.15);color:#3d8bff">A 88%</span></div>
+          <div class="prev-grade-row"><span class="prev-grade-name">🥉 Rahul MS</span><span class="prev-grade-badge" style="background:rgba(61,139,255,.15);color:#3d8bff">A 85%</span></div>
+          <div class="prev-grade-row"><span class="prev-grade-name">4. Sneha P</span><span class="prev-grade-badge" style="background:rgba(245,166,35,.15);color:#f5a623">B+ 79%</span></div>
+          <div class="prev-grade-row"><span class="prev-grade-name">5. Aditya KR</span><span class="prev-grade-badge" style="background:rgba(245,166,35,.15);color:#f5a623">B 74%</span></div>
+        </div>
+      </div>
+      <div class="prev-card">
+        <div class="prev-card-title">Quick Stats</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
+          <div style="background:rgba(0,200,150,.08);border-radius:8px;padding:10px;text-align:center"><div style="font-size:18px;font-weight:800;color:#00c896">42</div><div style="font-size:9px;color:var(--muted)">Pass</div></div>
+          <div style="background:rgba(255,77,109,.08);border-radius:8px;padding:10px;text-align:center"><div style="font-size:18px;font-weight:800;color:#ff4d6d">5</div><div style="font-size:9px;color:var(--muted)">Fail</div></div>
+          <div style="background:rgba(26,111,255,.08);border-radius:8px;padding:10px;text-align:center"><div style="font-size:18px;font-weight:800;color:#3d8bff">47</div><div style="font-size:9px;color:var(--muted)">Total</div></div>
+          <div style="background:rgba(255,200,87,.08);border-radius:8px;padding:10px;text-align:center"><div style="font-size:18px;font-weight:800;color:#ffc857">89%</div><div style="font-size:9px;color:var(--muted)">Attendance</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div style="text-align:center;max-width:600px;margin:0 auto">
+    <div class="section-label">Everything You Need</div>
+    <h2 class="section-title">Powerful features for modern schools</h2>
+    <p class="section-sub" style="margin:0 auto">From mark entry to WhatsApp sharing — EduReport Pro has every tool your school needs.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(26,111,255,.12)">📊</div><h3>Smart Mark Entry</h3><p>Paste marks from Excel, enter manually, or let teachers submit via form links. Enter once, update everywhere.</p></div>
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(0,200,150,.12)">🎓</div><h3>Beautiful Report Cards</h3><p>Auto-generated progress cards with subject marks, grades, attendance pie chart, rank and signature sections.</p></div>
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(245,166,35,.12)">🏆</div><h3>Congratulation Posters</h3><p>Stunning 3D rank posters for Top 5 students per subject. Share directly on WhatsApp with one click.</p></div>
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(255,77,109,.12)">📱</div><h3>WhatsApp Integration</h3><p>Send report cards, marks, and congratulation messages to parents and teachers via WhatsApp instantly.</p></div>
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(147,51,234,.12)">📅</div><h3>Attendance Tracking</h3><p>Mark daily attendance with working days, percentage bars and status (Regular/Short/Low) per student.</p></div>
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(26,111,255,.12)">🔗</div><h3>Teacher Form Links</h3><p>Generate Google-Forms-style links for teachers to submit marks from their phones — no login needed.</p></div>
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(0,200,150,.12)">📋</div><h3>Activities Tracker</h3><p>Class tests, homework, and activities — all in one combined sheet with custom names and max marks.</p></div>
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(245,166,35,.12)">🖨️</div><h3>Print & PDF Export</h3><p>Print professional report cards with one click. Export to CSV, Excel, or PDF. Completely offline.</p></div>
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(255,77,109,.12)">⚙️</div><h3>Custom Grade Config</h3><p>Set your own grade names, minimum percentages, and remarks. Works for CBSE, State Board, and more.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div style="text-align:center;max-width:600px;margin:0 auto">
+    <div class="section-label">Loved by Schools</div>
+    <h2 class="section-title">What principals say</h2>
+  </div>
+  <div class="test-grid">
+    <div class="test-card"><div class="stars">★★★★★</div><div class="test-quote">"We used to spend 3 days generating report cards. Now it takes 30 minutes. The WhatsApp sharing is a game changer!"</div><div class="test-author"><div class="test-avatar">RK</div><div><div class="test-name">Rajan Kumar</div><div class="test-school">Principal, St. Mary's School, Thrissur</div></div></div></div>
+    <div class="test-card"><div class="stars">★★★★★</div><div class="test-quote">"The congratulation posters are beautiful. Parents love receiving them on WhatsApp. Best ₹2499 we spent this year."</div><div class="test-author"><div class="test-avatar">SA</div><div><div class="test-name">Sunitha Anil</div><div class="test-school">HM, GHS Palakkad</div></div></div></div>
+    <div class="test-card"><div class="stars">★★★★★</div><div class="test-quote">"Teacher form links are brilliant — our subject teachers submit marks from home. No more paper registers!"</div><div class="test-author"><div class="test-avatar">MN</div><div><div class="test-name">Mohammed Nizar</div><div class="test-school">Principal, Ideal English School, Kozhikode</div></div></div></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div style="text-align:center;max-width:600px;margin:0 auto">
+    <div class="section-label">Simple Pricing</div>
+    <h2 class="section-title">One price. All features.</h2>
+    <p class="section-sub" style="margin:0 auto;color:var(--muted)">No hidden fees. Cancel anytime. 30-day free trial after demo.</p>
+  </div>
+  <div class="pricing-grid">
+    <!-- Basic -->
+    <div class="price-card">
+      <div class="price-plan">Basic</div>
+      <div class="price-amount"><sup>₹</sup>999</div>
+      <div class="price-period">per year · up to 2 classes</div>
+      <div class="price-divider"></div>
+      <div class="price-feature yes"><div class="price-feature-icon yes">✓</div>2 Classes, 5 Subjects</div>
+      <div class="price-feature yes"><div class="price-feature-icon yes">✓</div>Unlimited Students</div>
+      <div class="price-feature yes"><div class="price-feature-icon yes">✓</div>Report Cards & PDF</div>
+      <div class="price-feature yes"><div class="price-feature-icon yes">✓</div>WhatsApp Sharing</div>
+      <div class="price-feature"><div class="price-feature-icon no">×</div>Multiple Exams</div>
+      <div class="price-feature"><div class="price-feature-icon no">×</div>Analysis Tab</div>
+      <div class="price-feature"><div class="price-feature-icon no">×</div>Teacher Form Links</div>
+      <button class="price-btn price-btn-outline" onclick="openDemo('Basic')">Request Demo</button>
+    </div>
+    <!-- Standard -->
+    <div class="price-card popular">
+      <div class="popular-badge">⭐ Most Popular</div>
+      <div class="price-plan">Standard</div>
+      <div class="price-amount"><sup>₹</sup>2,499</div>
+      <div class="price-period">per year · up to 10 classes</div>
+      <div class="price-divider"></div>
+      <div class="price-feature yes"><div class="price-feature-icon yes">✓</div>10 Classes, Unlimited Subjects</div>
+      <div class="price-feature yes"><div class="price-feature-icon yes">✓</div>Unlimited Students & Exams</div>
+      <div class="price-feature yes"><div class="price-feature-icon yes">✓</div>Report Cards & Congratulation Posters</div>
+      <div class="price-feature yes"><div class="price-feature-icon yes">✓</div>WhatsApp Sharing & Form Links</div>
+      <div class="price-feature yes"><div class="price-feature-icon yes">✓</div>Analysis & Charts</div>
+      <div class="price-feature yes"><div class="price-feature-icon yes">✓</div>Attendance + Activities</div>
+      <div class="price-feature"><div class="price-feature-icon no">×</div>Custom Branding</div>
+      <button class="price-btn price-btn-fill" onclick="openDemo('Standard')">Request Demo →</button>
+    </div>
+    <!-- Premium -->
+    <div class="price-card">
+      <div class="price-plan">Premium</div>
+      <div class="price-amount"><sup>₹</sup>4,999</div>
+      <div class="price-period">per year · unlimited classes</div>
+      <div class="price-divider"></div>
+      <div class="price-feature yes"><div class="price-feature-icon yes">✓</div>Unlimited Classes & Subjects</div>
+      <div class="price-feature yes"><div class="price-feature-icon yes">✓</div>Everything in Standard</div>
+      <div class="price-feature yes"><div class="price-feature-icon yes">✓</div>Custom School Branding</div>
+      <div class="price-feature yes"><div class="price-feature-icon yes">✓</div>Priority WhatsApp Support</div>
+      <div class="price-feature yes"><div class="price-feature-icon yes">✓</div>Custom Grade Schemes</div>
+      <div class="price-feature yes"><div class="price-feature-icon yes">✓</div>Dedicated Onboarding</div>
+      <button class="price-btn price-btn-outline" onclick="openDemo('Premium')">Request Demo</button>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO REQUEST -->
+<section class="demo-section" id="demo">
+  <div class="demo-box">
+    <h2>Request a Free Demo</h2>
+    <p>See EduReport Pro in action with your school's data. We'll set up a live demo within 24 hours.</p>
+    <div id="demoFormWrap">
+      <div class="demo-form">
+        <div class="form-error" id="demoError"></div>
+        <div class="form-success" id="demoSuccess"></div>
+        <input class="demo-input" id="demoSchool" placeholder="School Name *" required>
+        <input class="demo-input" id="demoName" placeholder="Your Name *" required>
+        <input class="demo-input" id="demoPhone" placeholder="WhatsApp Number *" required>
+        <input class="demo-input" id="demoEmail" placeholder="Email Address" type="email">
+        <select class="demo-input" id="demoPlan">
+          <option value="">Select Plan (optional)</option>
+          <option value="Basic">Basic — ₹999/year</option>
+          <option value="Standard">Standard — ₹2,499/year</option>
+          <option value="Premium">Premium — ₹4,999/year</option>
+        </select>
+        <select class="demo-input" id="demoDistrict">
+          <option value="">District *</option>
+          <option>Thiruvananthapuram</option><option>Kollam</option><option>Pathanamthitta</option>
+          <option>Alappuzha</option><option>Kottayam</option><option>Idukki</option>
+          <option>Ernakulam</option><option>Thrissur</option><option>Palakkad</option>
+          <option>Malappuram</option><option>Kozhikode</option><option>Wayanad</option>
+          <option>Kannur</option><option>Kasaragod</option><option>Other State</option>
+        </select>
+        <button class="demo-submit" onclick="submitDemo()">🎓 Request Free Demo →</button>
+        <div class="demo-note">✓ No credit card required &nbsp;•&nbsp; Response within 24 hours</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy brand-footer">© 2026 EduReport Pro. Made with ❤️ for Kerala Schools.</div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Support</a>
+    <a href="tel:+919876543210">📞 +91 98765 43210</a>
+  </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" onclick="if(event.target===this)closeLogin()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeLogin()">×</button>
+    <div id="loginFormWrap">
+      <div class="modal-title">Welcome back</div>
+      <div class="modal-sub">Sign in to your school portal</div>
+      <div class="form-error" id="loginError"></div>
+      <div class="form-field"><label class="form-label">Email</label><input class="form-inp" id="loginEmail" type="email" placeholder="principal@school.com"></div>
+      <div class="form-field"><label class="form-label">Password</label><input class="form-inp" id="loginPass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="form-submit" onclick="doLogin()">Sign In →</button>
+      <div class="form-toggle">Don't have an account? <a onclick="showRegister()">Request Demo</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+// ══ BRANDING CONFIG ══════════════════════════════════════════
+// Edit these values to customize your product
+var BRAND = {
+  productName:   'EduReport Pro',
+  tagline:       'Smart Report Cards for Every School',
+  shortName:     'ER',
+  primaryColor:  '#1a6fff',
+  accentColor:   '#00c896',
+  whatsapp:      '919876543210',
+  email:         'admin@edureportpro.in',
+  adminPassword: 'admin123',
+  logoUrl:       '',         // set to image URL or base64
+  footerText:    'Made with ❤️ for Kerala Schools',
+};
+
+function applyBranding() {
+  // Product name
+  document.querySelectorAll('.brand-name').forEach(function(el){ el.textContent = BRAND.productName; });
+  document.querySelectorAll('.brand-tagline').forEach(function(el){ el.textContent = BRAND.tagline; });
+  document.querySelectorAll('.brand-short').forEach(function(el){ el.textContent = BRAND.shortName; });
+  document.querySelectorAll('.brand-footer').forEach(function(el){ el.textContent = '© 2026 ' + BRAND.productName + '. ' + BRAND.footerText; });
+  // WhatsApp links
+  document.querySelectorAll('[data-wa]').forEach(function(el){
+    var msg = el.getAttribute('data-wa') || '';
+    el.href = 'https://wa.me/' + BRAND.whatsapp + (msg ? '?text=' + msg : '');
+  });
+  // Colors via CSS vars
+  document.documentElement.style.setProperty('--blue', BRAND.primaryColor);
+  document.documentElement.style.setProperty('--green', BRAND.accentColor);
+  // Logo
+  if (BRAND.logoUrl) {
+    document.querySelectorAll('.brand-logo-mark').forEach(function(el){
+      el.innerHTML = '<img src="' + BRAND.logoUrl + '" style="width:100%;height:100%;object-fit:contain;border-radius:6px">';
+    });
+  }
+  // Title
+  document.title = BRAND.productName + ' — Smart School Report Portal';
+}
+
+// Load saved branding from localStorage
+function loadSavedBranding() {
+  var saved = localStorage.getItem('erp_branding');
+  if (saved) {
+    try { Object.assign(BRAND, JSON.parse(saved)); } catch(e){}
+  }
+  applyBranding();
+}
+loadSavedBranding();
+
+function openLogin(){ document.getElementById('loginModal').classList.add('open'); }
+function closeLogin(){ document.getElementById('loginModal').classList.remove('open'); }
+function openDemo(plan){
+  document.getElementById('demoPlan').value=plan||'';
+  document.getElementById('demo').scrollIntoView({behavior:'smooth'});
+}
+
+function doLogin(){
+  var email=document.getElementById('loginEmail').value.trim();
+  var pass=document.getElementById('loginPass').value;
+  var err=document.getElementById('loginError');
+  err.style.display='none';
+  if(!email||!pass){ err.textContent='Please enter email and password.'; err.style.display='block'; return; }
+  // Demo: admin login
+  if(email==='admin@edureportpro.in'&&pass==='admin123'){
+    window.location.href='admin.html'; return;
+  }
+  // School login - check localStorage
+  var schools=JSON.parse(localStorage.getItem('erp_schools')||'[]');
+  var school=schools.find(function(s){return s.email===email&&s.password===pass;});
+  if(school){
+    localStorage.setItem('erp_current_school',JSON.stringify(school));
+    window.location.href='dashboard.html';
+  } else {
+    err.textContent='Invalid email or password. Contact support if you need help.';
+    err.style.display='block';
+  }
+}
+
+function showRegister(){
+  closeLogin();
+  document.getElementById('demo').scrollIntoView({behavior:'smooth'});
+}
+
+function submitDemo(){
+  var school=document.getElementById('demoSchool').value.trim();
+  var name=document.getElementById('demoName').value.trim();
+  var phone=document.getElementById('demoPhone').value.trim();
+  var district=document.getElementById('demoDistrict').value;
+  var plan=document.getElementById('demoPlan').value;
+  var email=document.getElementById('demoEmail').value.trim();
+  var err=document.getElementById('demoError');
+  var suc=document.getElementById('demoSuccess');
+  err.style.display='none'; suc.style.display='none';
+  if(!school||!name||!phone||!district){ err.textContent='Please fill all required fields (*)'; err.style.display='block'; return; }
+  if(phone.length<10){ err.textContent='Please enter a valid WhatsApp number.'; err.style.display='block'; return; }
+  // Save to localStorage (in real app: send to backend/Supabase)
+  var requests=JSON.parse(localStorage.getItem('erp_demo_requests')||'[]');
+  requests.push({school,name,phone,email,plan,district,date:new Date().toISOString(),status:'pending'});
+  localStorage.setItem('erp_demo_requests',JSON.stringify(requests));
+  // Send WhatsApp to admin
+  var msg='🎓 *New Demo Request!*%0A%0A'
+    +'🏫 School: *'+encodeURIComponent(school)+'*%0A'
+    +'👤 Name: '+encodeURIComponent(name)+'%0A'
+    +'📱 Phone: '+encodeURIComponent(phone)+'%0A'
+    +'📍 District: '+encodeURIComponent(district)+'%0A'
+    +'💎 Plan: '+(plan||'Not selected')+'%0A'
+    +'📧 Email: '+(email||'—');
+  // Open WhatsApp with your number
+  window.open('https://wa.me/919876543210?text='+msg,'_blank');
+  suc.textContent='✓ Demo request submitted! We will contact you within 24 hours on WhatsApp.';
+  suc.style.display='block';
+  document.getElementById('demoSchool').value='';
+  document.getElementById('demoName').value='';
+  document.getElementById('demoPhone').value='';
+  document.getElementById('demoEmail').value='';
+}
+</script>
+</body>
+</html>

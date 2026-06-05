@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Branding Setup — EduReport Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1628;--blue:#1a6fff;--green:#00c896;--gold:#f5a623;--card:#131e35;--border:rgba(255,255,255,.08);--muted:#8899bb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:#fff;min-height:100vh}
+.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.topbar-logo{font-family:'Sora',sans-serif;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+.logo-mark{width:32px;height:32px;background:linear-gradient(135deg,var(--blue),var(--green));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;overflow:hidden}
+.topbar-links{display:flex;gap:14px}
+.topbar-links a{color:var(--muted);font-size:13px;text-decoration:none;font-weight:500}
+.topbar-links a:hover{color:#fff}
+.page{max-width:900px;margin:0 auto;padding:30px 20px}
+.page-title{font-family:'Sora',sans-serif;font-size:24px;font-weight:800;margin-bottom:6px}
+.page-sub{font-size:14px;color:var(--muted);margin-bottom:28px}
+.section{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:20px}
+.section-title{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:600px){.field-row{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.field input,.field select,.field textarea{padding:10px 12px;background:rgba(255,255,255,.06);border:1.5px solid var(--border);border-radius:8px;color:#fff;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
+.field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.25)}
+.field input[type="color"]{height:42px;padding:4px 8px;cursor:pointer}
+.logo-upload-area{border:2px dashed var(--border);border-radius:10px;padding:24px;text-align:center;cursor:pointer;transition:all .2s;position:relative}
+.logo-upload-area:hover{border-color:var(--blue);background:rgba(26,111,255,.05)}
+.logo-preview-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:14px}
+.logo-preview-box{width:80px;height:80px;background:linear-gradient(135deg,var(--blue),var(--green));border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:22px;font-weight:900;overflow:hidden;flex-shrink:0;position:relative}
+.logo-preview-sm{width:44px;height:44px;background:linear-gradient(135deg,var(--blue),var(--green));border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:14px;font-weight:900;overflow:hidden}
+.preview-label{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;margin-top:4px;text-align:center}
+.live-preview{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:16px;margin-top:16px}
+.live-preview-title{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px}
+.nav-preview{background:#0f2044;border-radius:8px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.nav-preview-logo{display:flex;align-items:center;gap:8px}
+.nav-preview-name{font-family:'Sora',sans-serif;font-size:13px;font-weight:800}
+.nav-preview-links{display:flex;gap:16px}
+.nav-preview-links span{font-size:11px;color:var(--muted)}
+.nav-preview-btn{padding:6px 14px;border-radius:6px;font-size:11px;font-weight:700;color:#fff;border:none;cursor:pointer}
+.color-preview-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.color-chip{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;cursor:pointer}
+.save-bar{position:sticky;bottom:0;background:var(--navy);border-top:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn-save{padding:12px 28px;background:linear-gradient(135deg,var(--blue),#3d8bff);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 4px 14px rgba(26,111,255,.3)}
+.btn-reset{padding:12px 20px;background:rgba(255,255,255,.06);border:1px solid var(--border);color:#fff;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-export{padding:12px 20px;background:rgba(0,200,150,.1);border:1px solid rgba(0,200,150,.2);color:#00c896;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.save-status{font-size:13px;color:var(--green);font-weight:600;display:none}
+.color-presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.color-preset{width:30px;height:30px;border-radius:6px;cursor:pointer;border:2px solid transparent;transition:border-color .2s}
+.color-preset:hover{border-color:#fff}
+.color-preset.active{border-color:#fff}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">
+    <div class="logo-mark" id="topLogoMark">ER</div>
+    EduReport Pro — <span style="color:var(--muted);font-weight:500;font-size:13px">&nbsp;Branding Setup</span>
+  </div>
+  <div class="topbar-links">
+    <a href="index.html">🏠 Landing Page</a>
+    <a href="admin.html">⚡ Admin Panel</a>
+    <a href="dashboard.html">🎓 Dashboard</a>
+  </div>
+</div>
+
+<div class="page">
+  <div class="page-title">🎨 Branding Setup</div>
+  <div class="page-sub">Customize your product name, logo, colors and contact details. Changes apply across all pages.</div>
+
+  <!-- PRODUCT IDENTITY -->
+  <div class="section">
+    <div class="section-title">🏷️ Product Identity</div>
+    <div class="field-row">
+      <div class="field">
+        <label>Product Name</label>
+        <input id="bProductName" placeholder="EduReport Pro" oninput="livePreview()">
+      </div>
+      <div class="field">
+        <label>Short Name / Initials (for logo)</label>
+        <input id="bShortName" placeholder="ER" maxlength="3" oninput="livePreview()">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Tagline</label>
+        <input id="bTagline" placeholder="Smart Report Cards for Every School" oninput="livePreview()">
+      </div>
+      <div class="field">
+        <label>Footer Text</label>
+        <input id="bFooterText" placeholder="Made with ❤️ for Kerala Schools" oninput="livePreview()">
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGO UPLOAD -->
+  <div class="section">
+    <div class="section-title">🖼️ Logo</div>
+    <div class="logo-upload-area" onclick="document.getElementById('logoFileInput').click()">
+      <input type="file" id="logoFileInput" accept="image/*" style="display:none" onchange="handleLogoUpload(event)">
+      <div style="font-size:32px;margin-bottom:8px">📁</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:4px">Click to upload logo</div>
+      <div style="font-size:12px;color:var(--muted)">PNG, JPG, SVG · Transparent PNG recommended · Min 200×200px</div>
+    </div>
+    <div class="logo-preview-wrap" id="logoPreviewWrap" style="display:none">
+      <div>
+        <div class="logo-preview-box" id="logoPreviewLg"></div>
+        <div class="preview-label">Large (80px)</div>
+      </div>
+      <div>
+        <div class="logo-preview-sm" id="logoPreviewSm"></div>
+        <div class="preview-label">Small (44px)</div>
+      </div>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:6px" id="logoFilename"></div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Logo saved! It will appear in header, report cards, and landing page.</div>
+        <button onclick="removeLogo()" style="background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.2);color:#ff8fa3;border-radius:6px;padding:6px 14px;font-size:12px;font-weight:600;cursor:pointer">× Remove Logo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLORS -->
+  <div class="section">
+    <div class="section-title">🎨 Brand Colors</div>
+    <div class="field-row">
+      <div class="field">
+        <label>Primary Color (buttons, links)</label>
+        <input type="color" id="bPrimaryColor" value="#1a6fff" oninput="livePreview()">
+        <div class="color-presets" id="primaryPresets"></div>
+      </div>
+      <div class="field">
+        <label>Accent Color (highlights, success)</label>
+        <input type="color" id="bAccentColor" value="#00c896" oninput="livePreview()">
+        <div class="color-presets" id="accentPresets"></div>
+      </div>
+    </div>
+    <div class="live-preview">
+      <div class="live-preview-title">Live Preview — Navigation Bar</div>
+      <div class="nav-preview" id="navPreview">
+        <div class="nav-preview-logo">
+          <div class="logo-preview-sm" id="navLogoPreview" style="width:28px;height:28px;font-size:11px"></div>
+          <span class="nav-preview-name" id="navNamePreview">EduReport Pro</span>
+        </div>
+        <div class="nav-preview-links">
+          <span>Features</span><span>Pricing</span><span>Demo</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="nav-preview-btn" id="navGhostBtn" style="background:transparent;border:1px solid rgba(255,255,255,.15)">Sign In</button>
+          <button class="nav-preview-btn" id="navPrimaryBtn">Request Demo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="section">
+    <div class="section-title">📞 Contact & Admin</div>
+    <div class="field-row">
+      <div class="field">
+        <label>WhatsApp Number (with country code)</label>
+        <input id="bWhatsapp" placeholder="919876543210" type="tel" oninput="livePreview()">
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">Used for demo requests, support, and teacher form links</div>
+      </div>
+      <div class="field">
+        <label>Admin Email</label>
+        <input id="bEmail" placeholder="admin@edureportpro.in" type="email">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Admin Password</label>
+        <input id="bAdminPass" type="text" placeholder="admin123">
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">Used to login to admin.html</div>
+      </div>
+      <div class="field">
+        <label>Portal URL (for sharing)</label>
+        <input id="bPortalUrl" placeholder="https://yourdomain.com" type="url">
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="section">
+    <div class="section-title">💰 Pricing</div>
+    <div class="field-row">
+      <div class="field"><label>Basic Plan Price (₹/year)</label><input id="bBasicPrice" type="number" placeholder="999"></div>
+      <div class="field"><label>Standard Plan Price (₹/year)</label><input id="bStdPrice" type="number" placeholder="2499"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Premium Plan Price (₹/year)</label><input id="bPremPrice" type="number" placeholder="4999"></div>
+      <div class="field"><label>Trial Duration (days)</label><input id="bTrialDays" type="number" placeholder="30"></div>
+    </div>
+  </div>
+
+  <!-- SAVE BAR -->
+  <div class="save-bar">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn-save" onclick="saveBranding()">💾 Save All Changes</button>
+      <button class="btn-reset" onclick="resetBranding()">↺ Reset to Default</button>
+      <button class="btn-export" onclick="exportConfig()">📤 Export Config</button>
+    </div>
+    <div class="save-status" id="saveStatus">✓ Saved successfully!</div>
+  </div>
+
+</div>
+
+<script>
+var BRAND_DEFAULTS = {
+  productName: 'EduReport Pro',
+  tagline: 'Smart Report Cards for Every School',
+  shortName: 'ER',
+  primaryColor: '#1a6fff',
+  accentColor: '#00c896',
+  whatsapp: '919876543210',
+  email: 'admin@edureportpro.in',
+  adminPassword: 'admin123',
+  logoUrl: '',
+  footerText: 'Made with ❤️ for Kerala Schools',
+  portalUrl: '',
+  basicPrice: '999',
+  stdPrice: '2499',
+  premPrice: '4999',
+  trialDays: '30',
+};
+
+var PRIMARY_PRESETS = ['#1a6fff','#7c3aed','#dc2626','#059669','#d97706','#0891b2','#be185d','#1e293b'];
+var ACCENT_PRESETS  = ['#00c896','#f59e0b','#3b82f6','#8b5cf6','#ec4899','#10b981','#f97316','#06b6d4'];
+
+function buildPresets(containerId, presets, inputId, isActive){
+  var wrap = document.getElementById(containerId);
+  wrap.innerHTML = presets.map(function(c){
+    return '<div class="color-preset'+(isActive===c?' active':'')+'" style="background:'+c+'" title="'+c+'" onclick="pickPreset(\''+c+'\',\''+inputId+'\',this)"></div>';
+  }).join('');
+}
+
+function pickPreset(color, inputId, el){
+  document.getElementById(inputId).value = color;
+  el.parentElement.querySelectorAll('.color-preset').forEach(function(e){ e.classList.remove('active'); });
+  el.classList.add('active');
+  livePreview();
+}
+
+function livePreview(){
+  var name = document.getElementById('bProductName').value || 'EduReport Pro';
+  var short = document.getElementById('bShortName').value || 'ER';
+  var primary = document.getElementById('bPrimaryColor').value || '#1a6fff';
+  var accent = document.getElementById('bAccentColor').value || '#00c896';
+  var logoUrl = currentLogoUrl;
+  // Nav preview
+  document.getElementById('navNamePreview').textContent = name;
+  document.getElementById('navPrimaryBtn').style.background = primary;
+  // Logo previews
+  var logoHtml = logoUrl
+    ? '<img src="'+logoUrl+'" style="width:100%;height:100%;object-fit:contain">'
+    : '<span style="font-size:22px;font-weight:900">'+short+'</span>';
+  var smLogoHtml = logoUrl
+    ? '<img src="'+logoUrl+'" style="width:100%;height:100%;object-fit:contain">'
+    : '<span style="font-size:11px;font-weight:900">'+short+'</span>';
+  document.getElementById('navLogoPreview').innerHTML = smLogoHtml;
+  document.getElementById('navLogoPreview').style.background = logoUrl ? 'transparent' : 'linear-gradient(135deg,'+primary+','+accent+')';
+  document.getElementById('topLogoMark').innerHTML = smLogoHtml;
+  document.getElementById('topLogoMark').style.background = logoUrl ? 'transparent' : 'linear-gradient(135deg,'+primary+','+accent+')';
+  if(document.getElementById('logoPreviewLg')){
+    document.getElementById('logoPreviewLg').innerHTML = logoUrl
+      ? '<img src="'+logoUrl+'" style="width:100%;height:100%;object-fit:contain;padding:4px">'
+      : '<span style="font-size:22px;font-weight:900">'+short+'</span>';
+    document.getElementById('logoPreviewLg').style.background = logoUrl ? '#fff' : 'linear-gradient(135deg,'+primary+','+accent+')';
+    document.getElementById('logoPreviewSm').innerHTML = smLogoHtml;
+    document.getElementById('logoPreviewSm').style.background = logoUrl ? '#fff' : 'linear-gradient(135deg,'+primary+','+accent+')';
+  }
+}
+
+var currentLogoUrl = '';
+
+function handleLogoUpload(e){
+  var file = e.target.files[0]; if(!file) return;
+  if(file.size > 2*1024*1024){ alert('File too large. Max 2MB.'); return; }
+  var reader = new FileReader();
+  reader.onload = function(ev){
+    currentLogoUrl = ev.target.result;
+    document.getElementById('logoPreviewWrap').style.display = 'flex';
+    document.getElementById('logoFilename').textContent = '✓ ' + file.name;
+    livePreview();
+  };
+  reader.readAsDataURL(file);
+}
+
+function removeLogo(){
+  currentLogoUrl = '';
+  document.getElementById('logoPreviewWrap').style.display = 'none';
+  document.getElementById('logoFileInput').value = '';
+  livePreview();
+}
+
+function saveBranding(){
+  var brand = {
+    productName:   document.getElementById('bProductName').value.trim() || BRAND_DEFAULTS.productName,
+    tagline:       document.getElementById('bTagline').value.trim()      || BRAND_DEFAULTS.tagline,
+    shortName:     document.getElementById('bShortName').value.trim()    || BRAND_DEFAULTS.shortName,
+    primaryColor:  document.getElementById('bPrimaryColor').value        || BRAND_DEFAULTS.primaryColor,
+    accentColor:   document.getElementById('bAccentColor').value         || BRAND_DEFAULTS.accentColor,
+    whatsapp:      document.getElementById('bWhatsapp').value.trim()     || BRAND_DEFAULTS.whatsapp,
+    email:         document.getElementById('bEmail').value.trim()        || BRAND_DEFAULTS.email,
+    adminPassword: document.getElementById('bAdminPass').value.trim()    || BRAND_DEFAULTS.adminPassword,
+    footerText:    document.getElementById('bFooterText').value.trim()   || BRAND_DEFAULTS.footerText,
+    portalUrl:     document.getElementById('bPortalUrl').value.trim()    || BRAND_DEFAULTS.portalUrl,
+    basicPrice:    document.getElementById('bBasicPrice').value          || BRAND_DEFAULTS.basicPrice,
+    stdPrice:      document.getElementById('bStdPrice').value            || BRAND_DEFAULTS.stdPrice,
+    premPrice:     document.getElementById('bPremPrice').value           || BRAND_DEFAULTS.premPrice,
+    trialDays:     document.getElementById('bTrialDays').value           || BRAND_DEFAULTS.trialDays,
+    logoUrl:       currentLogoUrl,
+  };
+  localStorage.setItem('erp_branding', JSON.stringify(brand));
+  var suc = document.getElementById('saveStatus');
+  suc.style.display = 'block';
+  setTimeout(function(){ suc.style.display='none'; }, 3000);
+  // Update CSS vars immediately
+  document.documentElement.style.setProperty('--blue', brand.primaryColor);
+  document.documentElement.style.setProperty('--green', brand.accentColor);
+  alert('✅ Branding saved!\n\nAll pages (index, admin, dashboard) will now use these settings when opened in this browser.\n\nTo apply to a hosted website permanently, use the Export Config button and add the JS to each page.');
+}
+
+function resetBranding(){
+  if(!confirm('Reset all branding to default values?')) return;
+  localStorage.removeItem('erp_branding');
+  currentLogoUrl = '';
+  loadForm(BRAND_DEFAULTS);
+  livePreview();
+}
+
+function exportConfig(){
+  var saved = localStorage.getItem('erp_branding');
+  if(!saved){ alert('Save branding first before exporting.'); return; }
+  var code = '// Add this to the <script> section of index.html, admin.html and dashboard.html\n'
+    + '// Replace the BRAND = { ... } object with this:\n\n'
+    + 'var BRAND = ' + saved + ';\n';
+  var blob = new Blob([code], {type:'text/javascript'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'branding-config.js';
+  a.click();
+}
+
+function loadForm(b){
+  document.getElementById('bProductName').value = b.productName   || '';
+  document.getElementById('bTagline').value     = b.tagline       || '';
+  document.getElementById('bShortName').value   = b.shortName     || '';
+  document.getElementById('bPrimaryColor').value= b.primaryColor  || '#1a6fff';
+  document.getElementById('bAccentColor').value = b.accentColor   || '#00c896';
+  document.getElementById('bWhatsapp').value    = b.whatsapp      || '';
+  document.getElementById('bEmail').value       = b.email         || '';
+  document.getElementById('bAdminPass').value   = b.adminPassword || '';
+  document.getElementById('bFooterText').value  = b.footerText    || '';
+  document.getElementById('bPortalUrl').value   = b.portalUrl     || '';
+  document.getElementById('bBasicPrice').value  = b.basicPrice    || '999';
+  document.getElementById('bStdPrice').value    = b.stdPrice      || '2499';
+  document.getElementById('bPremPrice').value   = b.premPrice     || '4999';
+  document.getElementById('bTrialDays').value   = b.trialDays     || '30';
+  if(b.logoUrl){ currentLogoUrl = b.logoUrl; document.getElementById('logoPreviewWrap').style.display='flex'; }
+  buildPresets('primaryPresets', PRIMARY_PRESETS, 'bPrimaryColor', b.primaryColor);
+  buildPresets('accentPresets',  ACCENT_PRESETS,  'bAccentColor',  b.accentColor);
+}
+
+// Load saved on start
+var saved = localStorage.getItem('erp_branding');
+var initial = saved ? Object.assign({}, BRAND_DEFAULTS, JSON.parse(saved)) : BRAND_DEFAULTS;
+loadForm(initial);
+livePreview();
+</script>
+</body>
+</html>
