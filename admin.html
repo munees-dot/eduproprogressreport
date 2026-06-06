@@ -212,12 +212,79 @@ loadDashboard();
   if(name==='payments') loadPayments();
 }
 
+
+// ── SUPABASE CONFIG ───────────────────────────────────────────
+var SUPABASE_URL = 'https://knrpqncwjosurgngugvq.supabase.co';
+var SUPABASE_KEY = 'sb_publishable_jaZYP-VRvvrMFouehqhgwQ_gNDeI7D8';
+
+async function sbFetch(table, query) {
+  var url = SUPABASE_URL + '/rest/v1/' + table + (query ? '?' + query : '');
+  var res = await fetch(url, {
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_KEY
+    }
+  });
+  return await res.json();
+}
+
+async function sbInsert(table, data) {
+  var res = await fetch(SUPABASE_URL + '/rest/v1/' + table, {
+    method: 'POST',
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_KEY,
+      'Content-Type': 'application/json',
+      'Prefer': 'return=representation'
+    },
+    body: JSON.stringify(data)
+  });
+  return await res.json();
+}
+
+async function sbDelete(table, id) {
+  await fetch(SUPABASE_URL + '/rest/v1/' + table + '?id=eq.' + id, {
+    method: 'DELETE',
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_KEY
+    }
+  });
+}
+
+async function sbUpdate(table, id, data) {
+  await fetch(SUPABASE_URL + '/rest/v1/' + table + '?id=eq.' + id, {
+    method: 'PATCH',
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_KEY,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(data)
+  });
+}
+
+// Keep localStorage as backup
 function getSchools(){ return JSON.parse(localStorage.getItem('erp_schools')||'[]'); }
 function saveSchools(s){ localStorage.setItem('erp_schools',JSON.stringify(s)); }
 function getRequests(){ return JSON.parse(localStorage.getItem('erp_demo_requests')||'[]'); }
 function saveRequests(r){ localStorage.setItem('erp_demo_requests',JSON.stringify(r)); }
 
-function loadDashboard(){
+async function loadDashboard(){
+  // Try fetch from Supabase
+  try {
+    var sbSchools = await sbFetch('schools', 'select=*&order=created_at.desc');
+    if (sbSchools && Array.isArray(sbSchools) && sbSchools.length >= 0) {
+      // Map Supabase fields to local format
+      var mapped = sbSchools.map(function(s){
+        return {school:s.school_name, email:s.email, password:s.password,
+                plan:s.plan, status:s.status, district:s.district,
+                expiry:s.expiry, id:s.id};
+      });
+      saveSchools(mapped);
+    }
+  } catch(e){ console.log('Using local data'); }
+
   var schools=getSchools();
   var requests=getRequests();
   var active=schools.filter(s=>s.status==='active'||s.status==='trial').length;
@@ -296,7 +363,18 @@ function quickAddSchool(i){
   approveRequest(i);
 }
 
-function loadSchools(){
+async function loadSchools(){
+  try {
+    var sbSchools = await sbFetch('schools', 'select=*&order=created_at.desc');
+    if (sbSchools && Array.isArray(sbSchools)) {
+      var mapped = sbSchools.map(function(s){
+        return {school:s.school_name, email:s.email, password:s.password,
+                plan:s.plan, status:s.status, district:s.district,
+                expiry:s.expiry, id:s.id};
+      });
+      saveSchools(mapped);
+    }
+  } catch(e){}
   var schools=getSchools();
   var tbody=document.getElementById('schoolsBody');
   tbody.innerHTML=schools.map(function(s,i){
@@ -329,9 +407,13 @@ function renewSchool(i){
   loadSchools();
   alert('✓ '+s.school+' renewed for 1 year.');
 }
-function deleteSchool(i){
+async function deleteSchool(i){
   var schools=getSchools();
-  if(!confirm('Delete '+schools[i].school+'?'))return;
+  if(!confirm('Delete '+schools[i].school+'? This cannot be undone.'))return;
+  // Delete from Supabase if has id
+  if(schools[i].id){
+    try{ await sbDelete('schools', schools[i].id); }catch(e){}
+  }
   schools.splice(i,1);
   saveSchools(schools);
   loadSchools();
@@ -354,7 +436,7 @@ function loadPayments(){
   if(!payments.length) tbody.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:30px">No payments recorded yet</td></tr>';
 }
 
-function addSchool(){
+async function addSchool(){
   var school=document.getElementById('asSchool').value.trim();
   var email=document.getElementById('asEmail').value.trim();
   var pass=document.getElementById('asPass').value.trim()||Math.random().toString(36).slice(-8).toUpperCase();
@@ -368,6 +450,27 @@ function addSchool(){
   if(plan==='trial') expiry.setDate(expiry.getDate()+30);
   else expiry.setFullYear(expiry.getFullYear()+1);
   var newSchool={school,email,password:pass,phone,plan,district,status:plan==='trial'?'trial':'active',expiry:expiry.toISOString(),createdAt:new Date().toISOString()};
+  // Save to Supabase
+  var expiry = new Date();
+  if(plan==='trial') expiry.setDate(expiry.getDate()+30);
+  else expiry.setFullYear(expiry.getFullYear()+1);
+
+  try {
+    await sbInsert('schools', {
+      school_name: school,
+      email: email,
+      password: pass,
+      plan: plan,
+      status: plan==='trial'?'trial':'active',
+      district: district,
+      expiry: expiry.toISOString().slice(0,10)
+    });
+    console.log('Saved to Supabase!');
+  } catch(e) {
+    console.log('Supabase error, saving locally:', e);
+  }
+
+  // Also save locally as backup
   schools.push(newSchool);
   saveSchools(schools);
   // Record payment if paid plan
@@ -388,7 +491,7 @@ function addSchool(){
       +'📧 Email: '+encodeURIComponent(email)+'%0A'
       +'🔑 Password: *'+pass+'*%0A'
       +'💎 Plan: '+plan+'%0A%0A'
-      +'🔗 Login here: '+encodeURIComponent(window.location.origin+'/index.html')+'%0A%0A'
+      +'🔗 Login here: '+encodeURIComponent(window.location.href.split('admin.html')[0])+'%0A%0A'
       +'_Welcome to EduReport Pro!_';
     setTimeout(function(){window.open('https://wa.me/'+phone.replace(/\D/g,'')+`?text=${msg}`,'_blank');},500);
   }
